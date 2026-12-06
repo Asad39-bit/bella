@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry Madam Ji 💗</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:grid;place-items:center;
+ padding:20px;
+ background:linear-gradient(135deg,#ffe0eb,#fff7fa,#f5d8e7);
+ font-family:Georgia,serif;color:#70485a;
+ overflow-x:hidden;
+}
+.card{
+ width:min(700px,100%);
+ min-height:550px;
+ background:#fffafced;
+ border-radius:30px;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 20px 65px #a64d7030;
+ display:flex;flex-direction:column;
+ justify-content:space-between;
+}
+h1,h2{color:#b04470}
+h1{font-size:40px}
+h2{font-size:32px}
+.sticker{
+ font-size:65px;
+ animation:bounce 2s infinite;
+ margin:20px;
+}
+@keyframes bounce{
+ 50%{transform:translateY(-10px) rotate(5deg)}
+}
+p{
+ font:16px/1.8 Arial,sans-serif;
+ color:#765665;
+}
+.note{
+ background:#fff0f5;
+ border:1px dashed #e4a2b9;
+ padding:18px;border-radius:18px;
+ margin:20px 0;
+}
+button{
+ border:0;border-radius:30px;
+ padding:13px 22px;
+ cursor:pointer;font-size:15px;
+ margin:5px;
+}
+.primary{background:#c94f7a;color:white}
+.secondary{background:#ffe4ed;color:#a94369}
+#progress{
+ height:5px;background:#f5d8e4;
+ border-radius:10px;margin-top:15px;
+}
+#bar{height:5px;background:#ce7092;width:5%;border-radius:10px}
+#count{font:12px Arial;color:#b78398}
+#ending{color:#b04470}
+.heart{
+ position:fixed;bottom:-30px;
+ animation:float 10s linear infinite;
+ pointer-events:none;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div class="card">
+ <div>
+  <small>BELLA • LAIBHA • MADE WITH LOVE ♡</small>
+  <div id="progress"><div id="bar"></div></div>
+ </div>
+
+ <div id="page"></div>
+
+ <div>
+  <button class="secondary" id="back" onclick="move(-1)">← Back</button>
+  <button class="primary" id="next" onclick="move(1)">Next Madam Ji 💗</button>
+  <p id="count">Page 1 of 20</p>
+ </div>
+</div>
+
+<script>
+const pages=[
+["🌷💗","Madam Jiiii!","Aap ke liye ek special website banayi hai. Please thora sa waqt dein.","Welcome meri Bella! 🥺"],
+["🧸","Meri Bella","Laibha ji, aapke liye ek teddy bear aur bohat sara pyaar.","Sending a virtual hug!"],
+["🥺","I am Sorry","Mujhse ghalti hui. Mujhe aapse sach bolna chahiye tha.","Please meri baat samjhein."],
+["💌","Dil se Sorry","Mujhe apni ghalti ka ehsaas hai. Main koi bahana nahi banaunga.","You deserve honesty."],
+["🌸","Do din ki khamoshi","Sharmindagi ki wajah se main khud message nahi kar saka.","Mujhe pehle baat karni chahiye thi."],
+["💗","Aapka message","Aapka message dekh kar acha laga, lekin sharam ki wajah se theek se baat nahi kar paya.","Thank you Madam Ji."],
+["🙈","Ek confession","Kabhi kabhi dil mein bohat kuch hota hai, lekin alfaaz nahi milte.","Aaj sab keh raha hoon."],
+["😍","Aap Special Hain","Aapki smile aur aapka andaaz bohat pyara hai.","Meri favourite Madam Ji!"],
+["😉","Thori Flirting","Madam Ji, aap naraz bhi hoti hain to bohat cute lagti hain.","Lekin please zyada naraz mat raha karein!"],
+["🌹","Aapki Smile","Aapki smile mere liye bohat special hai.","Always keep smiling."],
+["🤍","Aapka NO","Aapka NO bhi NO hai. Main aapki marzi aur choice respect karunga.","No zid, no pressure."],
+["✨","No Excuses","Main apni ghalti ka zimmedar hoon.","Aage se sach bolunga."],
+["🐻","Teddy Ki Request","Madam Ji, please is bande ko apni ghalti sudharne ka chance dein.","Teddy bhi sorry keh raha hai!"],
+["💕","Aapko Hansana Hai","Agar meri kisi baat se aap hans dein to mera din ban jaye.","Ek smile please!"],
+["🌙","Aap Yaad Aayin","Do din khamoshi rahi, lekin mujhe pata tha ke mujhe aapse baat karni chahiye.","I missed our conversations."],
+["💐","Flowers For You","Ye virtual flowers sirf meri special Laibha ke liye.","Lots of love!"],
+["🥹","Ek Promise","Main aapki baat dhyan se sununga aur aapki feelings ki respect karunga.","Promise, Madam Ji."],
+["😇","Madam Ji Ka Rule","Aap jo kahengi main pehle sununga. Aap mana karein to main zid nahi karunga.","Your choice matters."],
+["💌","Dil Ki Baat","Aapse baat karna mujhe acha lagta hai. Aap mere din ko special bana deti hain.","You are precious."],
+["❤️","Final Sorry","Bella, Laibha, Madam Ji... I am genuinely sorry. Jab aap ready hon, hum baat kar sakte hain.","Aapki smile ka intezar rahega. 💗"]
+];
+
+let current=0;
+
+function render(){
+ const p=pages[current];
+ document.getElementById("page").innerHTML=`
+ <div class="sticker">${p[0]}</div>
+ <h2>${p[1]}</h2>
+ <p>${p[2]}</p>
+ <div class="note">${p[3]}</div>
+ ${current===19?`
+ <button class="primary" onclick="surprise()">
+ A Little Surprise 💞
+ </button>
+ <div id="ending"></div>`:""}`;
+
+ document.getElementById("count").textContent=
+ `Page ${current+1} of 20`;
+
+ document.getElementById("bar").style.width=
+ ((current+1)/20*100)+"%";
+
+ document.getElementById("back").style.visibility=
+ current===0?"hidden":"visible";
+
+ document.getElementById("next").textContent=
+ current===19?"Read Again ↻":"Next Madam Ji 💗";
+}
+
+function move(step){
+ if(current===19 && step===1){
+  current=0;
+ }else{
+  current=Math.max(0,Math.min(19,current+step));
+ }
+ render();
+}
+
+function surprise(){
+ document.getElementById("ending").innerHTML=
+ "🥺💗 Thank you Bella! A warm teddy hug and one last sincere sorry. 🌷";
+
+ for(let i=0;i<35;i++){
+  let s=document.createElement("span");
+  s.textContent=["💗","🌸","✨","💕"][i%4];
+  s.style.position="fixed";
+  s.style.left=Math.random()*95+"vw";
+  s.style.top=Math.random()*90+"vh";
+  s.style.fontSize="25px";
+  s.style.pointerEvents="none";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1800);
+ }
+}
+
+for(let i=0;i<25;i++){
+ let h=document.createElement("span");
+ h.className="heart";
+ h.textContent=["♡","💗","🌸","✨"][i%4];
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDelay=Math.random()*10+"s";
+ h.style.animationDuration=(8+Math.random()*8)+"s";
+ document.getElementById("hearts").appendChild(h);
+}
+
+render();
+</script>
+</body>
+</html>
