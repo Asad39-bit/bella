@@ -4,348 +4,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Bella ❤️</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #ffe0ec, #f8d9ff, #fff0f5);
-    color: #713c59;
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-header {
-    text-align: center;
-    padding: 65px 20px 35px;
-}
-
-header h1 {
-    font-size: clamp(35px, 7vw, 60px);
-    color: #d63384;
-    text-shadow: 2px 3px 10px #ffffff;
-}
-
-header p {
-    margin-top: 12px;
-    font-size: 17px;
-}
-
-.heart {
-    font-size: 35px;
-    animation: heartbeat 1.2s infinite;
-    display: inline-block;
-}
-
-@keyframes heartbeat {
-    50% { transform: scale(1.3); }
-}
-
-/* Balloons */
-.balloon {
-    position: fixed;
-    bottom: -150px;
-    font-size: 55px;
-    z-index: 0;
-    animation: floatUp 12s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes floatUp {
-    0% { transform: translateY(0) rotate(-10deg); opacity: 0; }
-    15% { opacity: 1; }
-    100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
-}
-
-/* Main Cards */
-.container {
-    position: relative;
-    z-index: 2;
-    max-width: 950px;
-    margin: auto;
-    padding: 20px;
-}
-
-.card {
-    background: rgba(255,255,255,0.72);
-    border: 1px solid rgba(255,255,255,0.9);
-    border-radius: 25px;
-    padding: 30px;
-    margin: 25px 0;
-    text-align: center;
-    box-shadow: 0 12px 35px rgba(196, 85, 135, 0.13);
-    backdrop-filter: blur(12px);
-    transition: .35s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 18px 40px rgba(196, 85, 135, 0.2);
-}
-
-.card h2 {
-    color: #d63384;
-    margin-bottom: 15px;
-    font-size: 27px;
-}
-
-.card p {
-    line-height: 1.9;
-    font-size: 16px;
-}
-
-.emoji {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-/* Letter */
-.letter {
-    background: #fffaf0;
-    border: 2px solid #f2d3ad;
-    border-radius: 8px 25px 8px 25px;
-    padding: 35px;
-    text-align: left;
-    box-shadow: 5px 10px 25px rgba(100,60,30,.12);
-    position: relative;
-}
-
-.letter h2 {
-    text-align: center;
-    font-family: Georgia, serif;
-    color: #a64d79;
-}
-
-.letter p {
-    font-family: Georgia, serif;
-    color: #704b50;
-    font-size: 17px;
-    line-height: 2;
-    margin-top: 18px;
-}
-
-.signature {
-    text-align: right;
-    margin-top: 25px;
-    font-family: Georgia, serif;
-    font-style: italic;
-    color: #b44c7d;
-    font-size: 18px;
-}
-
-/* Button */
-button {
-    background: linear-gradient(135deg, #ed69a2, #bd55a9);
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 14px 30px;
-    font-size: 16px;
-    cursor: pointer;
-    margin: 12px;
-    box-shadow: 0 7px 18px #d98ab6;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.07);
-}
-
-.surprise {
-    display: none;
-    color: #d63384;
-    font-size: 22px;
-    margin-top: 20px;
-    line-height: 1.8;
-}
-
-footer {
-    text-align: center;
-    padding: 35px 15px;
-    color: #a34c78;
-}
-
-footer h2 {
-    margin-bottom: 10px;
-}
-
-@media(max-width:600px) {
-    .card { padding: 23px 18px; }
-    .letter { padding: 25px 20px; }
-}
-</style>
+<title>Dear Bella ❤️</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="balloon" style="left:8%;animation-delay:0s">🎈</div>
-<div class="balloon" style="left:25%;animation-delay:3s">💗</div>
-<div class="balloon" style="left:48%;animation-delay:1s">🎈</div>
-<div class="balloon" style="left:70%;animation-delay:5s">💕</div>
-<div class="balloon" style="left:88%;animation-delay:2s">🎈</div>
+<div class="background-hearts" id="hearts"></div>
 
-<header>
-    <div class="heart">💗</div>
-    <h1>For My Bella</h1>
-    <p>A little website, with a lot of feelings...</p>
-    <p>🌷 Made with love, just for you 🌷</p>
-</header>
+<nav>
+  <div class="logo">Dear Bella 💗</div>
+  <span>Our Little World</span>
+</nav>
 
-<div class="container">
-
-    <div class="card">
-        <div class="emoji">🧸</div>
-        <h2>Hello, Madam Ji!</h2>
-        <p>
-            Welcome to your little corner of happiness.
-            I made this small surprise just to remind you
-            how special you are. ❤️
-        </p>
+<main>
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="hero-emoji">🎀</div>
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h1>Hello, <span>Madam Ji!</span></h1>
+      <p class="intro">
+        I made something special for you.
+        A little love, a little laughter,
+        a few compliments and one sincere apology.
+      </p>
+      <button onclick="showPage('story')">Enter My Little World ✨</button>
+      <p class="hint">Made with care, especially for Bella</p>
     </div>
+  </section>
 
-    <div class="card">
-        <div class="emoji">🥺💌</div>
-        <h2>A Little Sorry</h2>
-        <p>
-            Bella, I am genuinely sorry for not being honest.
-            I should have told you the truth instead of making
-            excuses. I know my actions may have hurt you.
-            I don't want to take your trust for granted.
-        </p>
+  <section class="page" id="story">
+    <div class="glass">
+      <div class="big">🌷</div>
+      <p class="eyebrow">CHAPTER ONE</p>
+      <h2>A Small Story</h2>
+      <p>
+        Some conversations become beautiful memories.
+        Some people bring a smile without even trying.
+        And some deserve a little extra appreciation.
+      </p>
+      <p class="highlight">This little website is dedicated to you, Bella. ❤️</p>
+      <button onclick="showPage('quiz')">Let's Play a Little Game →</button>
     </div>
+  </section>
 
-    <div class="card">
-        <div class="emoji">🌸</div>
-        <h2>Something I Want You to Know</h2>
-        <p>
-            Your smile matters. Your feelings matter.
-            And your words matter too.
-            I want to listen to you, understand you,
-            and respect your decisions.
-        </p>
+  <section class="page" id="quiz">
+    <div class="glass quizbox">
+      <p class="eyebrow">A LITTLE GAME FOR YOU</p>
+      <div id="counter">QUESTION 1 / 12</div>
+      <h2 id="question">Loading...</h2>
+      <div id="answers"></div>
+      <div id="feedback"></div>
+      <button id="nextQuestion" onclick="nextQuestion()" hidden>Next Question →</button>
     </div>
+  </section>
 
+  <section class="page" id="compliments">
+    <div class="glass">
+      <div class="big">💐</div>
+      <p class="eyebrow">A FEW WORDS FOR YOU</p>
+      <h2>Little Compliments</h2>
+      <div class="compliment-grid">
+        <div class="compliment">🌸 Your smile is a little sunshine.</div>
+        <div class="compliment">✨ Your presence makes moments special.</div>
+        <div class="compliment">🦋 You have your own beautiful charm.</div>
+        <div class="compliment">💗 You deserve kindness and respect.</div>
+        <div class="compliment">🎀 Madam Ji, never underestimate yourself.</div>
+        <div class="compliment">🌷 Keep being wonderfully you.</div>
+      </div>
+      <button onclick="showPage('letter')">Read Your Letter 💌</button>
+    </div>
+  </section>
+
+  <section class="page" id="letter">
     <div class="letter">
-        <h2>💌 A Letter for Bella</h2>
-
-        <p>Dear Bella,</p>
-
-        <p>
-            Sometimes, a simple sorry is not enough to express
-            what is in the heart.
-        </p>
-
-        <p>
-            I know I made a mistake, and I am not here to
-            justify it. I just want to say that I am sorry.
-            I should have been honest with you from the beginning.
-        </p>
-
-        <p>
-            Those two days of silence were not because you
-            didn't matter. I was embarrassed and didn't know
-            how to start the conversation.
-        </p>
-
-        <p>
-            I don't expect you to forget everything instantly.
-            I only hope that with time, I can show you through
-            my actions that I can do better.
-        </p>
-
-        <p>
-            And one more thing, Madam Ji:
-            Your NO means NO. I will respect your choices.
-            No pressure, no forcing, no unnecessary insistence.
-        </p>
-
-        <p>
-            Keep smiling, keep being yourself, and never
-            feel that you have to change who you are.
-        </p>
-
-        <p>With a sincere apology and warm wishes,</p>
-
-        <div class="signature">
-            Your Best Regards,<br>
-            Someone who wishes you happiness ❤️
-        </div>
+      <div class="big">💌</div>
+      <p class="eyebrow">A LETTER FROM MY HEART</p>
+      <h2>Dear Bella,</h2>
+      <p>
+        I want to say something honestly.
+        I made a mistake by not telling you the truth
+        about your number. I should have been honest
+        instead of making an excuse.
+      </p>
+      <p>
+        I am sorry for hurting your trust.
+        Those two days of silence came from embarrassment,
+        not because your message or feelings didn't matter.
+      </p>
+      <p>
+        I also want you to know that your NO means NO.
+        I will respect your choices and never pressure you.
+        You deserve to be heard.
+      </p>
+      <p>
+        I don't expect you to forget everything immediately.
+        I only hope I can show honesty through my actions.
+      </p>
+      <h3>With sincere apologies,</h3>
+      <h2 class="signature">Your Best Regards ❤️</h2>
+      <button onclick="showPage('final')">One Last Surprise 🌹</button>
     </div>
+  </section>
 
-    <div class="card">
-        <div class="emoji">🌹🎀</div>
-        <h2>A Small Promise</h2>
-        <p>
-            More honesty, more respect, better communication.
-            I cannot promise to be perfect, but I can promise
-            to make a sincere effort.
-        </p>
+  <section class="page" id="final">
+    <div class="glass">
+      <div class="big">🧸💗</div>
+      <h1>For You, Bella!</h1>
+      <p>
+        No pressure, no expectations.
+        Just a little surprise, a sincere apology,
+        and lots of good wishes.
+      </p>
+      <h2 class="final-line">Keep Smiling, Madam Ji! 🌸</h2>
+      <button onclick="showPage('home')">Read Our Story Again ↺</button>
     </div>
+  </section>
+</main>
 
-    <div class="card">
-        <div class="emoji">💝</div>
-        <h2>One Last Surprise</h2>
-        <p>
-            Madam Ji, you deserve happiness.
-            I hope this little surprise brings a smile to your face.
-        </p>
-
-        <button onclick="showSurprise()">
-            Open Your Surprise 💗
-        </button>
-
-        <div class="surprise" id="surprise">
-            🌷 A thousand flowers for your smile 🌷
-            <br>
-            🧸 One teddy for your happiness
-            <br>
-            💗 And one sincere sorry from me.
-        </div>
-    </div>
-
+<div class="bottom-nav">
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('quiz')">Questions</button>
+  <button onclick="showPage('compliments')">Compliments</button>
+  <button onclick="showPage('letter')">Letter</button>
 </div>
 
-<footer>
-    <h2>Made with ❤️ for Bella</h2>
-    <p>Always respect. Always kindness. 🌸</p>
-    <p>© A Little Love Letter</p>
-</footer>
-
-<script>
-function showSurprise() {
-    document.getElementById("surprise").style.display = "block";
-
-    for(let i = 0; i < 25; i++) {
-        let heart = document.createElement("div");
-        heart.innerHTML = ["💗","💕","🌸","✨","💖"][
-            Math.floor(Math.random()*5)
-        ];
-
-        heart.style.position = "fixed";
-        heart.style.left = Math.random()*100 + "vw";
-        heart.style.top = "100vh";
-        heart.style.fontSize = "25px";
-        heart.style.zIndex = "10";
-        heart.style.pointerEvents = "none";
-        heart.style.transition = "transform 3s ease, opacity 3s";
-
-        document.body.appendChild(heart);
-
-        setTimeout(() => {
-            heart.style.transform = "translateY(-110vh) rotate(360deg)";
-            heart.style.opacity = "0";
-        }, 50);
-
-        setTimeout(() => heart.remove(), 3200);
-    }
-}
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
