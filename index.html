@@ -2,131 +2,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dear Bella ❤️</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Chai Queen 👑</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="background-hearts" id="hearts"></div>
+<div class="petals" id="petals"></div>
 
-<nav>
-  <div class="logo">Dear Bella 💗</div>
-  <span>Our Little World</span>
-</nav>
+<header>
+    <div class="logo">♛ CHAI QUEEN</div>
+    <div id="counter">01 / 20</div>
+</header>
 
 <main>
-  <section class="page active" id="home">
-    <div class="hero">
-      <div class="hero-emoji">🎀</div>
-      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
-      <h1>Hello, <span>Madam Ji!</span></h1>
-      <p class="intro">
-        I made something special for you.
-        A little love, a little laughter,
-        a few compliments and one sincere apology.
-      </p>
-      <button onclick="showPage('story')">Enter My Little World ✨</button>
-      <p class="hint">Made with care, especially for Bella</p>
+    <div class="progress">
+        <div id="progress"></div>
     </div>
-  </section>
 
-  <section class="page" id="story">
-    <div class="glass">
-      <div class="big">🌷</div>
-      <p class="eyebrow">CHAPTER ONE</p>
-      <h2>A Small Story</h2>
-      <p>
-        Some conversations become beautiful memories.
-        Some people bring a smile without even trying.
-        And some deserve a little extra appreciation.
-      </p>
-      <p class="highlight">This little website is dedicated to you, Bella. ❤️</p>
-      <button onclick="showPage('quiz')">Let's Play a Little Game →</button>
-    </div>
-  </section>
+    <section class="card">
+        <div id="emoji" class="emoji">👑</div>
+        <p class="small-heading" id="smallHeading">A SPECIAL STORY</p>
 
-  <section class="page" id="quiz">
-    <div class="glass quizbox">
-      <p class="eyebrow">A LITTLE GAME FOR YOU</p>
-      <div id="counter">QUESTION 1 / 12</div>
-      <h2 id="question">Loading...</h2>
-      <div id="answers"></div>
-      <div id="feedback"></div>
-      <button id="nextQuestion" onclick="nextQuestion()" hidden>Next Question →</button>
-    </div>
-  </section>
+        <h1 id="heading">Welcome, Madam Ji!</h1>
 
-  <section class="page" id="compliments">
-    <div class="glass">
-      <div class="big">💐</div>
-      <p class="eyebrow">A FEW WORDS FOR YOU</p>
-      <h2>Little Compliments</h2>
-      <div class="compliment-grid">
-        <div class="compliment">🌸 Your smile is a little sunshine.</div>
-        <div class="compliment">✨ Your presence makes moments special.</div>
-        <div class="compliment">🦋 You have your own beautiful charm.</div>
-        <div class="compliment">💗 You deserve kindness and respect.</div>
-        <div class="compliment">🎀 Madam Ji, never underestimate yourself.</div>
-        <div class="compliment">🌷 Keep being wonderfully you.</div>
-      </div>
-      <button onclick="showPage('letter')">Read Your Letter 💌</button>
-    </div>
-  </section>
+        <div class="line">✦ ───────── ✦</div>
 
-  <section class="page" id="letter">
-    <div class="letter">
-      <div class="big">💌</div>
-      <p class="eyebrow">A LETTER FROM MY HEART</p>
-      <h2>Dear Bella,</h2>
-      <p>
-        I want to say something honestly.
-        I made a mistake by not telling you the truth
-        about your number. I should have been honest
-        instead of making an excuse.
-      </p>
-      <p>
-        I am sorry for hurting your trust.
-        Those two days of silence came from embarrassment,
-        not because your message or feelings didn't matter.
-      </p>
-      <p>
-        I also want you to know that your NO means NO.
-        I will respect your choices and never pressure you.
-        You deserve to be heard.
-      </p>
-      <p>
-        I don't expect you to forget everything immediately.
-        I only hope I can show honesty through my actions.
-      </p>
-      <h3>With sincere apologies,</h3>
-      <h2 class="signature">Your Best Regards ❤️</h2>
-      <button onclick="showPage('final')">One Last Surprise 🌹</button>
-    </div>
-  </section>
+        <p id="story">
+            A little world made with love, honesty and chai.
+        </p>
 
-  <section class="page" id="final">
-    <div class="glass">
-      <div class="big">🧸💗</div>
-      <h1>For You, Bella!</h1>
-      <p>
-        No pressure, no expectations.
-        Just a little surprise, a sincere apology,
-        and lots of good wishes.
-      </p>
-      <h2 class="final-line">Keep Smiling, Madam Ji! 🌸</h2>
-      <button onclick="showPage('home')">Read Our Story Again ↺</button>
-    </div>
-  </section>
+        <div id="interactive"></div>
+
+        <div class="buttons">
+            <button id="backBtn" onclick="previousPage()">← Back</button>
+            <button id="nextBtn" onclick="nextPage()">Start Story →</button>
+        </div>
+
+        <p class="footer-note">
+            Made with sincerity, not expectations. ❤️
+        </p>
+    </section>
 </main>
-
-<div class="bottom-nav">
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('quiz')">Questions</button>
-  <button onclick="showPage('compliments')">Compliments</button>
-  <button onclick="showPage('letter')">Letter</button>
-</div>
 
 <script src="script.js"></script>
 </body>
