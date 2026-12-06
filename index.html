@@ -3,183 +3,349 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sorry Madam Ji 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bella ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- display:grid;place-items:center;
- padding:20px;
- background:linear-gradient(135deg,#ffe0eb,#fff7fa,#f5d8e7);
- font-family:Georgia,serif;color:#70485a;
- overflow-x:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-.card{
- width:min(700px,100%);
- min-height:550px;
- background:#fffafced;
- border-radius:30px;
- padding:25px;
- text-align:center;
- box-shadow:0 20px 65px #a64d7030;
- display:flex;flex-direction:column;
- justify-content:space-between;
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #f8d9ff, #fff0f5);
+    color: #713c59;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
-h1,h2{color:#b04470}
-h1{font-size:40px}
-h2{font-size:32px}
-.sticker{
- font-size:65px;
- animation:bounce 2s infinite;
- margin:20px;
+
+header {
+    text-align: center;
+    padding: 65px 20px 35px;
 }
-@keyframes bounce{
- 50%{transform:translateY(-10px) rotate(5deg)}
+
+header h1 {
+    font-size: clamp(35px, 7vw, 60px);
+    color: #d63384;
+    text-shadow: 2px 3px 10px #ffffff;
 }
-p{
- font:16px/1.8 Arial,sans-serif;
- color:#765665;
+
+header p {
+    margin-top: 12px;
+    font-size: 17px;
 }
-.note{
- background:#fff0f5;
- border:1px dashed #e4a2b9;
- padding:18px;border-radius:18px;
- margin:20px 0;
+
+.heart {
+    font-size: 35px;
+    animation: heartbeat 1.2s infinite;
+    display: inline-block;
 }
-button{
- border:0;border-radius:30px;
- padding:13px 22px;
- cursor:pointer;font-size:15px;
- margin:5px;
+
+@keyframes heartbeat {
+    50% { transform: scale(1.3); }
 }
-.primary{background:#c94f7a;color:white}
-.secondary{background:#ffe4ed;color:#a94369}
-#progress{
- height:5px;background:#f5d8e4;
- border-radius:10px;margin-top:15px;
+
+/* Balloons */
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 55px;
+    z-index: 0;
+    animation: floatUp 12s linear infinite;
+    pointer-events: none;
 }
-#bar{height:5px;background:#ce7092;width:5%;border-radius:10px}
-#count{font:12px Arial;color:#b78398}
-#ending{color:#b04470}
-.heart{
- position:fixed;bottom:-30px;
- animation:float 10s linear infinite;
- pointer-events:none;
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(-10deg); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
 }
-@keyframes float{
- to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+
+/* Main Cards */
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 25px;
+    padding: 30px;
+    margin: 25px 0;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(196, 85, 135, 0.13);
+    backdrop-filter: blur(12px);
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(196, 85, 135, 0.2);
+}
+
+.card h2 {
+    color: #d63384;
+    margin-bottom: 15px;
+    font-size: 27px;
+}
+
+.card p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+/* Letter */
+.letter {
+    background: #fffaf0;
+    border: 2px solid #f2d3ad;
+    border-radius: 8px 25px 8px 25px;
+    padding: 35px;
+    text-align: left;
+    box-shadow: 5px 10px 25px rgba(100,60,30,.12);
+    position: relative;
+}
+
+.letter h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    color: #a64d79;
+}
+
+.letter p {
+    font-family: Georgia, serif;
+    color: #704b50;
+    font-size: 17px;
+    line-height: 2;
+    margin-top: 18px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 25px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #b44c7d;
+    font-size: 18px;
+}
+
+/* Button */
+button {
+    background: linear-gradient(135deg, #ed69a2, #bd55a9);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 12px;
+    box-shadow: 0 7px 18px #d98ab6;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.surprise {
+    display: none;
+    color: #d63384;
+    font-size: 22px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #a34c78;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+@media(max-width:600px) {
+    .card { padding: 23px 18px; }
+    .letter { padding: 25px 20px; }
 }
 </style>
 </head>
+
 <body>
 
-<div id="hearts"></div>
+<div class="balloon" style="left:8%;animation-delay:0s">🎈</div>
+<div class="balloon" style="left:25%;animation-delay:3s">💗</div>
+<div class="balloon" style="left:48%;animation-delay:1s">🎈</div>
+<div class="balloon" style="left:70%;animation-delay:5s">💕</div>
+<div class="balloon" style="left:88%;animation-delay:2s">🎈</div>
 
-<div class="card">
- <div>
-  <small>BELLA • LAIBHA • MADE WITH LOVE ♡</small>
-  <div id="progress"><div id="bar"></div></div>
- </div>
+<header>
+    <div class="heart">💗</div>
+    <h1>For My Bella</h1>
+    <p>A little website, with a lot of feelings...</p>
+    <p>🌷 Made with love, just for you 🌷</p>
+</header>
 
- <div id="page"></div>
+<div class="container">
 
- <div>
-  <button class="secondary" id="back" onclick="move(-1)">← Back</button>
-  <button class="primary" id="next" onclick="move(1)">Next Madam Ji 💗</button>
-  <p id="count">Page 1 of 20</p>
- </div>
+    <div class="card">
+        <div class="emoji">🧸</div>
+        <h2>Hello, Madam Ji!</h2>
+        <p>
+            Welcome to your little corner of happiness.
+            I made this small surprise just to remind you
+            how special you are. ❤️
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🥺💌</div>
+        <h2>A Little Sorry</h2>
+        <p>
+            Bella, I am genuinely sorry for not being honest.
+            I should have told you the truth instead of making
+            excuses. I know my actions may have hurt you.
+            I don't want to take your trust for granted.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🌸</div>
+        <h2>Something I Want You to Know</h2>
+        <p>
+            Your smile matters. Your feelings matter.
+            And your words matter too.
+            I want to listen to you, understand you,
+            and respect your decisions.
+        </p>
+    </div>
+
+    <div class="letter">
+        <h2>💌 A Letter for Bella</h2>
+
+        <p>Dear Bella,</p>
+
+        <p>
+            Sometimes, a simple sorry is not enough to express
+            what is in the heart.
+        </p>
+
+        <p>
+            I know I made a mistake, and I am not here to
+            justify it. I just want to say that I am sorry.
+            I should have been honest with you from the beginning.
+        </p>
+
+        <p>
+            Those two days of silence were not because you
+            didn't matter. I was embarrassed and didn't know
+            how to start the conversation.
+        </p>
+
+        <p>
+            I don't expect you to forget everything instantly.
+            I only hope that with time, I can show you through
+            my actions that I can do better.
+        </p>
+
+        <p>
+            And one more thing, Madam Ji:
+            Your NO means NO. I will respect your choices.
+            No pressure, no forcing, no unnecessary insistence.
+        </p>
+
+        <p>
+            Keep smiling, keep being yourself, and never
+            feel that you have to change who you are.
+        </p>
+
+        <p>With a sincere apology and warm wishes,</p>
+
+        <div class="signature">
+            Your Best Regards,<br>
+            Someone who wishes you happiness ❤️
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🌹🎀</div>
+        <h2>A Small Promise</h2>
+        <p>
+            More honesty, more respect, better communication.
+            I cannot promise to be perfect, but I can promise
+            to make a sincere effort.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="emoji">💝</div>
+        <h2>One Last Surprise</h2>
+        <p>
+            Madam Ji, you deserve happiness.
+            I hope this little surprise brings a smile to your face.
+        </p>
+
+        <button onclick="showSurprise()">
+            Open Your Surprise 💗
+        </button>
+
+        <div class="surprise" id="surprise">
+            🌷 A thousand flowers for your smile 🌷
+            <br>
+            🧸 One teddy for your happiness
+            <br>
+            💗 And one sincere sorry from me.
+        </div>
+    </div>
+
 </div>
 
+<footer>
+    <h2>Made with ❤️ for Bella</h2>
+    <p>Always respect. Always kindness. 🌸</p>
+    <p>© A Little Love Letter</p>
+</footer>
+
 <script>
-const pages=[
-["🌷💗","Madam Jiiii!","Aap ke liye ek special website banayi hai. Please thora sa waqt dein.","Welcome meri Bella! 🥺"],
-["🧸","Meri Bella","Laibha ji, aapke liye ek teddy bear aur bohat sara pyaar.","Sending a virtual hug!"],
-["🥺","I am Sorry","Mujhse ghalti hui. Mujhe aapse sach bolna chahiye tha.","Please meri baat samjhein."],
-["💌","Dil se Sorry","Mujhe apni ghalti ka ehsaas hai. Main koi bahana nahi banaunga.","You deserve honesty."],
-["🌸","Do din ki khamoshi","Sharmindagi ki wajah se main khud message nahi kar saka.","Mujhe pehle baat karni chahiye thi."],
-["💗","Aapka message","Aapka message dekh kar acha laga, lekin sharam ki wajah se theek se baat nahi kar paya.","Thank you Madam Ji."],
-["🙈","Ek confession","Kabhi kabhi dil mein bohat kuch hota hai, lekin alfaaz nahi milte.","Aaj sab keh raha hoon."],
-["😍","Aap Special Hain","Aapki smile aur aapka andaaz bohat pyara hai.","Meri favourite Madam Ji!"],
-["😉","Thori Flirting","Madam Ji, aap naraz bhi hoti hain to bohat cute lagti hain.","Lekin please zyada naraz mat raha karein!"],
-["🌹","Aapki Smile","Aapki smile mere liye bohat special hai.","Always keep smiling."],
-["🤍","Aapka NO","Aapka NO bhi NO hai. Main aapki marzi aur choice respect karunga.","No zid, no pressure."],
-["✨","No Excuses","Main apni ghalti ka zimmedar hoon.","Aage se sach bolunga."],
-["🐻","Teddy Ki Request","Madam Ji, please is bande ko apni ghalti sudharne ka chance dein.","Teddy bhi sorry keh raha hai!"],
-["💕","Aapko Hansana Hai","Agar meri kisi baat se aap hans dein to mera din ban jaye.","Ek smile please!"],
-["🌙","Aap Yaad Aayin","Do din khamoshi rahi, lekin mujhe pata tha ke mujhe aapse baat karni chahiye.","I missed our conversations."],
-["💐","Flowers For You","Ye virtual flowers sirf meri special Laibha ke liye.","Lots of love!"],
-["🥹","Ek Promise","Main aapki baat dhyan se sununga aur aapki feelings ki respect karunga.","Promise, Madam Ji."],
-["😇","Madam Ji Ka Rule","Aap jo kahengi main pehle sununga. Aap mana karein to main zid nahi karunga.","Your choice matters."],
-["💌","Dil Ki Baat","Aapse baat karna mujhe acha lagta hai. Aap mere din ko special bana deti hain.","You are precious."],
-["❤️","Final Sorry","Bella, Laibha, Madam Ji... I am genuinely sorry. Jab aap ready hon, hum baat kar sakte hain.","Aapki smile ka intezar rahega. 💗"]
-];
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
 
-let current=0;
+    for(let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = ["💗","💕","🌸","✨","💖"][
+            Math.floor(Math.random()*5)
+        ];
 
-function render(){
- const p=pages[current];
- document.getElementById("page").innerHTML=`
- <div class="sticker">${p[0]}</div>
- <h2>${p[1]}</h2>
- <p>${p[2]}</p>
- <div class="note">${p[3]}</div>
- ${current===19?`
- <button class="primary" onclick="surprise()">
- A Little Surprise 💞
- </button>
- <div id="ending"></div>`:""}`;
+        heart.style.position = "fixed";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = "25px";
+        heart.style.zIndex = "10";
+        heart.style.pointerEvents = "none";
+        heart.style.transition = "transform 3s ease, opacity 3s";
 
- document.getElementById("count").textContent=
- `Page ${current+1} of 20`;
+        document.body.appendChild(heart);
 
- document.getElementById("bar").style.width=
- ((current+1)/20*100)+"%";
+        setTimeout(() => {
+            heart.style.transform = "translateY(-110vh) rotate(360deg)";
+            heart.style.opacity = "0";
+        }, 50);
 
- document.getElementById("back").style.visibility=
- current===0?"hidden":"visible";
-
- document.getElementById("next").textContent=
- current===19?"Read Again ↻":"Next Madam Ji 💗";
+        setTimeout(() => heart.remove(), 3200);
+    }
 }
-
-function move(step){
- if(current===19 && step===1){
-  current=0;
- }else{
-  current=Math.max(0,Math.min(19,current+step));
- }
- render();
-}
-
-function surprise(){
- document.getElementById("ending").innerHTML=
- "🥺💗 Thank you Bella! A warm teddy hug and one last sincere sorry. 🌷";
-
- for(let i=0;i<35;i++){
-  let s=document.createElement("span");
-  s.textContent=["💗","🌸","✨","💕"][i%4];
-  s.style.position="fixed";
-  s.style.left=Math.random()*95+"vw";
-  s.style.top=Math.random()*90+"vh";
-  s.style.fontSize="25px";
-  s.style.pointerEvents="none";
-  document.body.appendChild(s);
-  setTimeout(()=>s.remove(),1800);
- }
-}
-
-for(let i=0;i<25;i++){
- let h=document.createElement("span");
- h.className="heart";
- h.textContent=["♡","💗","🌸","✨"][i%4];
- h.style.left=Math.random()*100+"vw";
- h.style.animationDelay=Math.random()*10+"s";
- h.style.animationDuration=(8+Math.random()*8)+"s";
- document.getElementById("hearts").appendChild(h);
-}
-
-render();
 </script>
+
 </body>
 </html>
